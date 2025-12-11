@@ -1,0 +1,73 @@
+import pyautogui
+import time
+
+#Este código tem como finalidade dar "ctrl + v" nas pequisas dos sites de IA e mostrar cada um deles
+    #para que eu possa visualizar as repostas.
+
+
+#ChatIA
+gemini_chat = (641, 721)
+chatgpt_chat = (629, 798)
+copilot_chat = (521, 743)
+deepspeek_chat = (608, 733)
+qwen_chat = (592, 730)
+
+#EnterIA
+gemini_enter = (1305, 778)
+chatgpt_enter = (1284,778)
+copilot_enter = (1165, 784)
+deepspeek_enter = (1288, 798)
+qwen_enter = (1306, 794)
+
+#FimTelaIa
+gemini_fim = (453, 407)
+chatgpt_fim = (433, 365)
+copilot_fim = (374, 361)
+deepspeek_fim = (471, 368)
+qwen_fim = (443, 381)
+
+#Tela Navegador e VSCODE
+navegador = (895, 886)
+vscode = (850, 887)
+fmu_navegador = (408, 878)
+fmu_aba = "ctrl", "3"
+
+
+
+#Clicar no navegador EDGE localizado no 3º icone da barra de tarefas
+pyautogui.click(navegador)
+pauseimage = 0.5
+fimtela = -1000000
+
+#Pausa de 2 milésimos a cada comando para dar tempo de carregar as páginas corretamente
+pyautogui.PAUSE=0.2
+
+#GEMINI (site na aba 1)
+pyautogui.hotkey("ctrl", "1")
+pyautogui.click(gemini_chat)
+pyautogui.hotkey("ctrl","v")
+
+#CHAT GPT (site na aba 2)
+pyautogui.hotkey("ctrl", "2")
+pyautogui.click(chatgpt_chat)
+pyautogui.hotkey("ctrl","v")
+
+#COPILOT (site na aba 3)
+pyautogui.hotkey("ctrl", "3")
+pyautogui.click(copilot_chat)
+pyautogui.hotkey("ctrl","v")
+
+
+#DEEPSEEK (site na aba 4)
+pyautogui.hotkey("ctrl", "4")
+pyautogui.click(deepspeek_chat)
+pyautogui.hotkey("ctrl","v")
+
+#QWEN (site na aba 5)
+pyautogui.hotkey("ctrl", "5")
+pyautogui.click(qwen_chat)
+pyautogui.hotkey("ctrl","v")
+
+time.sleep(1)
+pyautogui.click(fmu_navegador)
+pyautogui.hotkey(fmu_aba)
