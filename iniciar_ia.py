@@ -4,14 +4,14 @@ import time
 
 aguard=(1)
 texto="Quiz repostas corretas e rapidas (retorna apenas a alternativa e o texto dela)"
-gemini=(109, 207)
-gemini2=(712, 460)
-chatgpt=(656, 457)
-copilot=(627, 452)
-deepspeek=(652, 459)
-qwen=(655, 445)
-inicio=(280, 47)
-vscode = (850, 887)
+gemini=(621, 368)
+gemini2=(712, 460) #se precisar
+chatgpt=(596, 368)
+copilot=(430, 367)
+deepspeek=(508, 364)
+qwen=(408, 295)
+inicio=(318, 53)
+vscode = (377, 755)
 
 pyautogui.PAUSE=1.5
 
@@ -53,7 +53,7 @@ time.sleep(3)
 #Gemini
 pyautogui.hotkey("ctrl","1")
 pyautogui.click(gemini)
-pyautogui.click(gemini2)
+# pyautogui.click(gemini2)
 pyautogui.write(texto)
 time.sleep(aguard)
 pyautogui.press("enter")

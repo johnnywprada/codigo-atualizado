@@ -17,8 +17,8 @@ import time
 # time.sleep(1)
 # pyautogui.click(teste)
 
-# time.sleep(3)
-# print(pyautogui.position())
+time.sleep(3)
+print(pyautogui.position())
 
 # fmu_navegador = (408, 878)
 # fmu_aba = "ctrl", "3"
@@ -27,28 +27,28 @@ import time
 # pyautogui.hotkey(fmu_aba)
 
 
-time.sleep(5)
-pyautogui.click(x=291, y=739)
-pyautogui.hotkey("ctrl","1")
-newaba = 3
+# time.sleep(5)
+# pyautogui.click(x=291, y=739)
+# pyautogui.hotkey("ctrl","1")
+# newaba = 3
 
-time.sleep(newaba)
-print ("gemini=", pyautogui.position())
-pyautogui.hotkey("ctrl","2")
+# time.sleep(newaba)
+# print ("gemini=", pyautogui.position())
+# pyautogui.hotkey("ctrl","2")
 
-time.sleep(newaba)
-print("ChatGPT", pyautogui.position())
-pyautogui.hotkey("ctrl","3")
+# time.sleep(newaba)
+# print("ChatGPT", pyautogui.position())
+# pyautogui.hotkey("ctrl","3")
 
-time.sleep(newaba)
-print("Copilot", pyautogui.position())
-pyautogui.hotkey("ctrl","4")
+# time.sleep(newaba)
+# print("Copilot", pyautogui.position())
+# pyautogui.hotkey("ctrl","4")
 
-time.sleep(newaba)
-print("DeepSpeek", pyautogui.position())
-pyautogui.hotkey("ctrl","5")
+# time.sleep(newaba)
+# print("DeepSpeek", pyautogui.position())
+# pyautogui.hotkey("ctrl","5")
 
-time.sleep(newaba)
-print("Qwen", pyautogui.position())
+# time.sleep(newaba)
+# print("Qwen", pyautogui.position())
 
 # pyautogui.click(x=845, y=877)

@@ -10,31 +10,31 @@ fimtela = -999999999
 pausetela = 0.5
 
 #ChatIA
-gemini_chat = (641, 721)
-chatgpt_chat = (629, 798)
-copilot_chat = (521, 743)
-deepspeek_chat = (608, 733)
-qwen_chat = (592, 730)
+gemini_chat = (596, 579)
+chatgpt_chat = (432, 655)
+copilot_chat = (443, 595)
+deepspeek_chat = (550, 589)
+qwen_chat = (527, 520)
 
 #EnterIA
-gemini_enter = (1305, 778)
-chatgpt_enter = (1286,792)
-copilot_enter = (1165, 784)
-deepspeek_enter = (1288, 798)
-qwen_enter = (1306, 794)
+gemini_enter = (1183, 635)
+chatgpt_enter = (1171, 664)
+copilot_enter = (1044, 644)
+deepspeek_enter = (1169, 657)
+qwen_enter = (1055, 596)
 
 #FimTelaIa
-gemini_fim = (453, 407)
-chatgpt_fim = (433, 365)
-copilot_fim = (374, 361)
-deepspeek_fim = (471, 368)
-qwen_fim = (443, 381)
+gemini_fim = (418, 374)
+chatgpt_fim = (381, 324)
+copilot_fim = (285, 346)
+deepspeek_fim = (391, 291)
+qwen_fim = (248, 323)
 
 #Tela Navegador e VSCODE e FMU
-navegador = (895, 886)
-vscode = (850, 887)
-fmu_navegador = (408, 878)
-fmu_aba = "ctrl", "3"
+navegador = (288, 745)
+vscode = (377, 755)
+fmu_navegador = (1034, 746)
+# fmu_aba = "ctrl", "3"
 
 #Clicar no navegador Edge
 pyautogui.click(navegador)
@@ -120,4 +120,4 @@ pyautogui.press("end")
 
 time.sleep(1)
 pyautogui.click(fmu_navegador)
-pyautogui.hotkey(fmu_aba)
+# pyautogui.hotkey(fmu_aba)
