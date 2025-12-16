@@ -20,6 +20,9 @@ import time
 time.sleep(3)
 print(pyautogui.position())
 
+gemini_copy = (613, 489)
+pyautogui.click(gemini_copy)
+
 # fmu_navegador = (408, 878)
 # fmu_aba = "ctrl", "3"
 
@@ -45,7 +48,7 @@ print(pyautogui.position())
 # pyautogui.hotkey("ctrl","4")
 
 # time.sleep(newaba)
-# print("DeepSpeek", pyautogui.position())
+# print("deepseek", pyautogui.position())
 # pyautogui.hotkey("ctrl","5")
 
 # time.sleep(newaba)

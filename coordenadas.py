@@ -45,7 +45,7 @@ IAS = {
         "fim_tela": (374, 361),
         "atalho_aba": "3"
     },
-    "deepseek": { # Corrigi a grafia de deepspeek para deepseek
+    "deepseek": { # Corrigi a grafia de deepseek para deepseek
         "url": "https://chat.deepseek.com/",
         "primeiro_acesso": (558, 369), # deepseek
         "chat": (608, 733),
