@@ -20,7 +20,7 @@ REGRAS CRÍTICAS:
 - NÃO resolva as questões.
 - Apenas extraia e organize o texto limpo para que eu possa copiar.
 
-Entendido? Aguarde o HTML."""
+Entendido? AGUARDARe o HTML."""
 
 texto_resposta_nerd = """Atue como um estudante 'Nerd Nota 10', aquele que domina totalmente o assunto e não aceita errar.
 
@@ -38,7 +38,7 @@ REGRAS:
 2. Não dê explicações, não faça introduções e não converse. Quero apenas a lista seca e direta.
 3. Se tiver dúvida, escolha a mais lógica tecnicamente, mas mantenha o formato.
 
-Aguarde as questões."""
+AGUARDARe as questões."""
 
 texto_consolidar_votos = """Atue como um auditor de respostas. Eu vou colar abaixo as respostas geradas por várias IAs diferentes para uma mesma prova, todas misturadas ou em sequência.
 
@@ -56,126 +56,110 @@ questão 1 teve: (3)a, (1)b
 questão 2 teve: (4)c
 questão 3 teve: (2)a, (2)d
 
-Apenas o relatório, sem conversas. Aguarde eu colar as respostas."""
+Apenas o relatório, sem conversas. AGUARDARe eu colar as respostas."""
 
-
+NAVEGADOR_TEXT = "Microsoft Edge"
 
 pyperclip.copy(texto_resposta_nerd)
-aguard=(1)
-gemini=(621, 368)
-gemini2=(712, 460) #se precisar
-chatgpt=(596, 368)
-copilot=(430, 367)
-deepseek=(508, 364)
-qwen=(570, 326)
-inicio=(318, 53)
-vscode = (377, 755)
 
-pyautogui.PAUSE=1.5
 
-#Inicio
+AGUARDAR = 1
+PESQUISA_INICIO = (318, 53)
+VSCODE = (377, 755)
+COLAR_RESP = ('ctrl', 'v')
+ENVIAR = 'enter'
+CARREGAR_PAGINA = 3.5
+
+
+IAS_ABERTURA = {
+
+"GEMINI": {
+    "site": "https://gemini.google.com/app", "mouse": (859, 456), "aba": "1"
+           },
+"CHATGPT": {
+    "site": "https://chatgpt.com/", "mouse":(827, 452), "aba": "2"
+            },
+"COPILOT": {
+    "site": "https://copilot.microsoft.com/", "mouse": (723, 457), "aba": "3"
+    },
+"DEEPSEEK": {
+    "site": "https://chat.deepseek.com/", "mouse": (841, 461), "aba": "4"
+    },
+"QWEEN": {
+    "site": "https://chat.qwen.ai/", "mouse": (702, 386), "aba": "5"
+   },
+"DEEPSEEK_MONTAR_PROVA": {
+    "site": "https://chat.deepseek.com/", "aba": "6"
+   },
+"DEEPSEEK_CONSOLIDAR_VOTOS": {
+    "site": "https://chat.deepseek.com/", "aba": "7"
+   }
+}
+
+pyautogui.PAUSE=0.5
+
+#PESQUISA_INICIO
 pyautogui.press("win")
-time.sleep(aguard)
-pyautogui.write("Microsoft Edge")
-pyautogui.press("enter")
-time.sleep(aguard)
-pyautogui.click(inicio)
-time.sleep(5)
+time.sleep(AGUARDAR)
+pyperclip.copy(NAVEGADOR_TEXT)
+pyautogui.hotkey(*COLAR_RESP)
+pyautogui.press(ENVIAR)
+time.sleep(AGUARDAR)
+pyautogui.click(PESQUISA_INICIO)
+time.sleep(1)
 
-#Gemini
-pyautogui.write("https://gemini.google.com/app")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
 
-#ChatGPT
-pyautogui.write("https://chatgpt.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
 
-#Copilot
-pyautogui.write("https://copilot.microsoft.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
+for nome, dados in IAS_ABERTURA.items():
 
-#deepseek
-pyautogui.write("https://chat.deepseek.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
+    print(f"Abrindo o CHATBOT: {nome}...")
+    pyperclip.copy(dados["site"])
+    pyautogui.hotkey(*COLAR_RESP)
+    pyautogui.press(ENVIAR)
+    pyautogui.hotkey('ctrl', 't')
+pyautogui.hotkey('ctrl', 'w')
 
-#Qween
-pyautogui.write("https://chat.qwen.ai/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#deepseek
-pyautogui.write("https://chat.deepseek.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#deepseek
-pyautogui.write("https://chat.deepseek.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
+print("Abertura de CHATBOT finalizado!")
 
 
 time.sleep(3)
+pyperclip.copy(texto_resposta_nerd)
 
-#Gemini
-pyautogui.hotkey("ctrl","1")
-pyautogui.click(gemini)
-# pyautogui.click(gemini2)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
+# Lista de quem NÃO deve rodar neste loop
+ignorar = ["DEEPSEEK_MONTAR_PROVA", "DEEPSEEK_CONSOLIDAR_VOTOS"]
 
-#ChatGPT
-pyautogui.hotkey("ctrl","2")
-pyautogui.click(chatgpt)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
+for nome, dados in IAS_ABERTURA.items():
 
-#Copilot
-pyautogui.hotkey("ctrl","3")
-pyautogui.click(copilot)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
+    if nome in ignorar:
+        continue
+    print(f"Prerando as repostas do CHATBOT: {nome}...")
+    pyautogui.hotkey('ctrl', dados["aba"])
+    time.sleep(CARREGAR_PAGINA)
+    pyautogui.click(dados["mouse"])
+    pyautogui.hotkey(*COLAR_RESP)
+    time.sleep(AGUARDAR)
+    pyautogui.press(ENVIAR)
 
-#deepseek
-pyautogui.hotkey("ctrl","4")
-pyautogui.click(deepseek)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
 
-#Qwen
-pyautogui.hotkey("ctrl","5")
-pyautogui.click(qwen)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#comando para ia que irá montar a prova
+#deepseek montar prova
 pyperclip.copy(texto_montar_prova)
+print("Preparando o CHATBOT para montar a prova")
+pyautogui.hotkey('ctrl', IAS_ABERTURA["DEEPSEEK_MONTAR_PROVA"]["aba"])
+pyautogui.click(IAS_ABERTURA["DEEPSEEK"]["mouse"])
+pyautogui.hotkey(*COLAR_RESP)
+time.sleep(AGUARDAR)
+pyautogui.press(ENVIAR)
 
-#deepseek
-pyautogui.hotkey("ctrl","6")
-pyautogui.click(deepseek)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
 
-#comando para ia que irá consolidar os votos
+#deepseek consolidar votos
+print("Preparando o CHATBOT pra consolidar votos")
 pyperclip.copy(texto_consolidar_votos)
-
-#deepseek
-pyautogui.hotkey("ctrl","7")
-pyautogui.click(deepseek)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
+pyautogui.hotkey('ctrl', IAS_ABERTURA["DEEPSEEK_CONSOLIDAR_VOTOS"]["aba"])
+pyautogui.click(IAS_ABERTURA["DEEPSEEK"]["mouse"])
+pyautogui.hotkey(*COLAR_RESP)
+time.sleep(AGUARDAR)
+pyautogui.press(ENVIAR)
 
 
 time.sleep(1)
-pyautogui.click(vscode)
+pyautogui.click(VSCODE)

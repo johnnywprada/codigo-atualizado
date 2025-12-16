@@ -17,25 +17,25 @@ resultados = {}
 
 for i, ia_nome in enumerate(lista_ias):
     numero_aba = i + 1
-    
+
     # Troca de aba
     pyautogui.hotkey("ctrl", str(numero_aba))
     print(f"\n--- Aba {numero_aba}: {ia_nome.upper()} ---")
-    
+
     # Contagem regressiva para você posicionar o mouse
     for s in range(3, 0, -1):
         print(f"Capturando em {s}...", end="\r")
         time.sleep(1)
-    
+
     # Captura a posição formatada (X, Y)
     x, y = pyautogui.position()
-    
+
     # Salva formatado limpo: (123, 456)
     coord_formatada = f"({x}, {y})"
     resultados[ia_nome] = coord_formatada
-    
+
     print(f"Capturado! -> {coord_formatada}           ") # Espaços para limpar a linha
-    
+
     # Pequena pausa para você tirar a mão do mouse se precisar
     time.sleep(0.5)
 
