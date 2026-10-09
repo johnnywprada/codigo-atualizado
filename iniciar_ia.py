@@ -1,7 +1,9 @@
 import pyautogui
 import time
 import pyperclip
+import os
 
+# --- PROMPTS ---
 texto_montar_prova = """Atue como um formatador de documentos. Eu vou te fornecer um código HTML contendo questões de prova.
 
 Sua tarefa é extrair o texto e organizá-lo para leitura, ignorando qualquer tag HTML.
@@ -58,124 +60,49 @@ questão 3 teve: (2)a, (2)d
 
 Apenas o relatório, sem conversas. Aguarde eu colar as respostas."""
 
+# --- CONFIGURAÇÃO DOS BOTS E ABAS ---
+# Ordem exata: 1 a 5 (Nerds), 6 (Formatador), 7 (Auditor)
+config_abas = [
+    {"nome": "Gemini (Nerd)",    "url": "https://gemini.google.com/app", "coord": (621, 368), "prompt": texto_resposta_nerd},
+    {"nome": "ChatGPT (Nerd)",   "url": "https://chatgpt.com/",          "coord": (596, 368), "prompt": texto_resposta_nerd},
+    {"nome": "Copilot (Nerd)",   "url": "https://copilot.microsoft.com/","coord": (430, 367), "prompt": texto_resposta_nerd},
+    {"nome": "DeepSeek (Nerd)",  "url": "https://chat.deepseek.com/",    "coord": (530, 412), "prompt": texto_resposta_nerd},
+    {"nome": "Qwen (Nerd)",      "url": "https://chat.qwen.ai/",         "coord": (596, 365), "prompt": texto_resposta_nerd},
+    {"nome": "DeepSeek (Prova)", "url": "https://chat.deepseek.com/",    "coord": (530, 412), "prompt": texto_montar_prova},
+    {"nome": "DeepSeek (Votos)", "url": "https://chat.deepseek.com/",    "coord": (530, 412), "prompt": texto_consolidar_votos}
+]
 
+# --- EXECUÇÃO ---
 
-pyperclip.copy(texto_resposta_nerd)
-aguard=(1)
-gemini=(621, 368)
-gemini2=(712, 460) #se precisar
-chatgpt=(596, 368)
-copilot=(430, 367)
-deepseek=(508, 364)
-qwen=(570, 326)
-inicio=(318, 53)
-vscode = (377, 755)
+# 1. Abre o Edge com TODAS as abas simultaneamente via terminal do Windows
+print("Iniciando Edge e carregando todas as abas...")
+urls_string = " ".join([aba["url"] for aba in config_abas])
+os.system(f'start msedge {urls_string}')
 
-pyautogui.PAUSE=1.5
+# Aguarda o carregamento pesado de todas as páginas
+time.sleep(10) 
 
-#Inicio
-pyautogui.press("win")
-time.sleep(aguard)
-pyautogui.write("Microsoft Edge")
-pyautogui.press("enter")
-time.sleep(aguard)
-pyautogui.click(inicio)
-time.sleep(5)
+# 2. Loop de injeção dos prompts
+for i, aba in enumerate(config_abas):
+    numero_aba = str(i + 1)
+    
+    # Navega para a aba
+    pyautogui.hotkey("ctrl", numero_aba)
+    time.sleep(0.5)
+    
+    # Copia o prompt específico desta aba para a área de transferência
+    pyperclip.copy(aba["prompt"])
+    
+    # Clica no chat, cola e envia
+    pyautogui.click(aba["coord"])
+    time.sleep(0.5) # Pausa leve para garantir o foco no campo
+    pyautogui.hotkey('ctrl', 'v')
+    time.sleep(1)   # Pausa para o navegador renderizar o texto colado
+    pyautogui.press("enter")
+    
+    print(f"[{aba['nome']}] Preparado na Aba {numero_aba}.")
 
-#Gemini
-pyautogui.write("https://gemini.google.com/app")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#ChatGPT
-pyautogui.write("https://chatgpt.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#Copilot
-pyautogui.write("https://copilot.microsoft.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#deepseek
-pyautogui.write("https://chat.deepseek.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#Qween
-pyautogui.write("https://chat.qwen.ai/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#deepseek
-pyautogui.write("https://chat.deepseek.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-#deepseek
-pyautogui.write("https://chat.deepseek.com/")
-pyautogui.press("enter")
-pyautogui.hotkey("ctrl","t")
-
-
-time.sleep(3)
-
-#Gemini
-pyautogui.hotkey("ctrl","1")
-pyautogui.click(gemini)
-# pyautogui.click(gemini2)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#ChatGPT
-pyautogui.hotkey("ctrl","2")
-pyautogui.click(chatgpt)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#Copilot
-pyautogui.hotkey("ctrl","3")
-pyautogui.click(copilot)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#deepseek
-pyautogui.hotkey("ctrl","4")
-pyautogui.click(deepseek)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#Qwen
-pyautogui.hotkey("ctrl","5")
-pyautogui.click(qwen)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#comando para ia que irá montar a prova
-pyperclip.copy(texto_montar_prova)
-
-#deepseek
-pyautogui.hotkey("ctrl","6")
-pyautogui.click(deepseek)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-#comando para ia que irá consolidar os votos
-pyperclip.copy(texto_consolidar_votos)
-
-#deepseek
-pyautogui.hotkey("ctrl","7")
-pyautogui.click(deepseek)
-pyautogui.hotkey('ctrl', 'v')
-time.sleep(aguard)
-pyautogui.press("enter")
-
-
+# Retorna para a primeira aba ou foca no VSCode
 time.sleep(1)
-pyautogui.click(vscode)
+# pyautogui.click((377, 755)) # Foco no VSCode se necessário
+print("\nTodas as IAs foram inicializadas com sucesso.")
